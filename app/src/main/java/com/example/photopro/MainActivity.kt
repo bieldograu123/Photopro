@@ -25,7 +25,10 @@ class MainActivity : AppCompatActivity() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), 10)
         else startCamera()
-        b.captureButton.setOnClickListener { takePhoto() }
+        b.captureButton.setOnClickListener {
+            android.util.Log.d("PhotoPro", "capture clicked")
+            takePhoto()
+        }
     }
 
     override fun onRequestPermissionsResult(
@@ -57,12 +60,14 @@ class MainActivity : AppCompatActivity() {
         c.takePicture(ImageCapture.OutputFileOptions.Builder(file).build(),
             ContextCompat.getMainExecutor(this), object : ImageCapture.OnImageSavedCallback {
                 override fun onImageSaved(r: ImageCapture.OutputFileResults) {
+                    android.util.Log.d("PhotoPro", "saved -> ${file.absolutePath}")
                     val preset = PhotoPipeline.Preset.valueOf(b.presetSpinner.selectedItem.toString())
                     startActivity(Intent(this@MainActivity, ResultActivity::class.java)
                         .putExtra("path", file.absolutePath).putExtra("preset", preset.name))
                 }
                 override fun onError(e: ImageCaptureException) {
-                    Toast.makeText(this@MainActivity, e.message, Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, "Erro: ${e.message}", Toast.LENGTH_LONG).show()
+                    android.util.Log.e("PhotoPro", "capture error", e)
                 }
             })
     }

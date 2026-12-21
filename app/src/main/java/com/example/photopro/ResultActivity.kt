@@ -12,8 +12,18 @@ class ResultActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = ActivityResultBinding.inflate(layoutInflater); setContentView(b.root)
-        val orig = BitmapFactory.decodeFile(intent.getStringExtra("path"))
-        val edited = PhotoPipeline.process(orig, PhotoPipeline.Preset.valueOf(intent.getStringExtra("preset") ?: "AUTO"))
+        val path = intent.getStringExtra("path")
+        val orig = BitmapFactory.decodeFile(path)
+        if (orig == null) {
+            Toast.makeText(this, "Falha ao ler a foto: $path", Toast.LENGTH_LONG).show()
+            finish(); return
+        }
+        val edited = try {
+            PhotoPipeline.process(orig, PhotoPipeline.Preset.valueOf(intent.getStringExtra("preset") ?: "AUTO"))
+        } catch (e: Throwable) {
+            Toast.makeText(this, "Erro OpenCV: ${e.message}", Toast.LENGTH_LONG).show()
+            finish(); return
+        }
         b.imageView.setImageBitmap(edited)
         b.btnBefore.setOnClickListener { b.imageView.setImageBitmap(orig) }
         b.btnAfter.setOnClickListener { b.imageView.setImageBitmap(edited) }
