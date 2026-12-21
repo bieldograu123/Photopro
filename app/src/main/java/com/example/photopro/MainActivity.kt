@@ -27,6 +27,21 @@ class MainActivity : AppCompatActivity() {
         else startCamera()
         b.captureButton.setOnClickListener { takePhoto() }
     }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 10) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                startCamera()
+            } else {
+                Toast.makeText(this, "Permissão de câmera negada", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     private fun startCamera() {
         val f = ProcessCameraProvider.getInstance(this)
         f.addListener({
