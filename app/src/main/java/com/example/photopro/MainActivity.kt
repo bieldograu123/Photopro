@@ -19,6 +19,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = ActivityMainBinding.inflate(layoutInflater); setContentView(b.root)
+        PhotoPipeline.init(this)
         OpenCVLoader.initDebug()
         b.presetSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
             PhotoPipeline.Preset.values().map { it.name })
