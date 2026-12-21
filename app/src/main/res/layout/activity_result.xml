@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#000" android:padding="16dp">
+    <ImageView android:id="@+id/imageView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitCenter"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="16dp">
+        <Button android:id="@+id/btnBefore" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Antes"/>
+        <Button android:id="@+id/btnAfter" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Depois"/>
+    </LinearLayout>
+    <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:text="Salvar na Galeria"/>
+</LinearLayout>
